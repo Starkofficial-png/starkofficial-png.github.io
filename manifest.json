@@ -1,0 +1,17 @@
+{
+  "name": "VeloDash",
+  "short_name": "VeloDash",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#EFF1EE",
+  "theme_color": "#EFF1EE",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
