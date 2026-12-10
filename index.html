@@ -54,6 +54,7 @@
           left: 100vw;
           width: 100vh;
           width: 100dvh;
+          width: var(--app-h, 100dvh);
           height: 100vw;
           transform-origin: 0 0;
           transform: matrix(0, 1, -1, 0, 0, 0);
@@ -69,6 +70,18 @@
     <div id="root"></div>
     <script>
       (function () {
+        // iOS home-screen apps report a viewport height that leaves out the
+        // status bar, which left a blank strip at the end of the turned page.
+        // Use the full screen height instead.
+        var fit = function () {
+          var portrait = window.matchMedia('(orientation: portrait)').matches;
+          var h = window.innerHeight;
+          if (portrait && window.navigator.standalone) h = Math.max(h, window.screen.height);
+          document.documentElement.style.setProperty('--app-h', h + 'px');
+        };
+        fit();
+        window.addEventListener('resize', fit);
+        window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
         var prevent = function (e) { e.preventDefault(); };
         document.addEventListener('gesturestart', prevent, { passive: false });
         document.addEventListener('gesturechange', prevent, { passive: false });
@@ -98,6 +111,6 @@
       })();
     </script>
   <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>
-<script src="/_expo/static/js/web/index-be7a4a1861a451e0fa0aaa9a736780d9.js" defer></script>
+<script src="/_expo/static/js/web/index-f4b46503c5d4810b11f775460dac4d93.js" defer></script>
 </body>
 </html>
