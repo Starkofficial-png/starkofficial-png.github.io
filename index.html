@@ -64,7 +64,20 @@
           top: 0;
           left: 0;
           right: 0;
-          height: calc(max(env(safe-area-inset-top, 0px), 54px) + 6px);
+          height: calc(max(env(safe-area-inset-top, 0px), 54px) + 28px);
+          background: #000000;
+          z-index: 2147483647;
+          pointer-events: none;
+        }
+        /* Matching black edge on the other side, so the app sits in the middle
+           (fit() below sets --right-black). */
+        html::after {
+          content: '';
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: var(--right-black, 0px);
           background: #000000;
           z-index: 2147483647;
           pointer-events: none;
@@ -104,6 +117,14 @@
           var h = window.innerHeight;
           var installed = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
           var w = window.innerWidth;
+          // Black edge on the right as wide as the black strip on the left,
+          // minus iPhone's own black bar below the page.
+          var rightBlack = 0;
+          if (portrait && installed) {
+            var strip = parseFloat(getComputedStyle(document.documentElement, '::before').height) || 0;
+            rightBlack = Math.max(0, strip - Math.max(0, window.screen.height - h));
+          }
+          document.documentElement.style.setProperty('--right-black', rightBlack + 'px');
           document.documentElement.style.setProperty('--app-h', h + 'px');
           document.documentElement.style.setProperty('--app-w', w + 'px');
           // Sideways phone: iPhone can report a stale, shorter viewport after
@@ -173,6 +194,6 @@
       });
     }
   </script>
-<script src="/_expo/static/js/web/index-b21e4e44d1c62d0d1fd8993d77ccac7b.js" defer></script>
+<script src="/_expo/static/js/web/index-1fd2e1aedd1d87e3546e76940fc4e3e7.js" defer></script>
 </body>
 </html>
