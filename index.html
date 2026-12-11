@@ -76,10 +76,13 @@
         var fit = function () {
           var portrait = window.matchMedia('(orientation: portrait)').matches;
           var h = window.innerHeight;
-          if (portrait && window.navigator.standalone) h = Math.max(h, window.screen.height);
+          var installed = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+          if (portrait && installed) h = Math.max(h, window.screen.height, document.documentElement.clientHeight);
           document.documentElement.style.setProperty('--app-h', h + 'px');
         };
         fit();
+        setTimeout(fit, 500);
+        window.addEventListener('pageshow', fit);
         window.addEventListener('resize', fit);
         window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
         var prevent = function (e) { e.preventDefault(); };
@@ -111,6 +114,6 @@
       })();
     </script>
   <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>
-<script src="/_expo/static/js/web/index-5281c86aa9b8f5149aa6c48322612400.js" defer></script>
+<script src="/_expo/static/js/web/index-8e0e9bad806c14f3e5dd577f73d44101.js" defer></script>
 </body>
 </html>
