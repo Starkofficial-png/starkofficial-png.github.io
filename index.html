@@ -36,7 +36,10 @@
       }
       body {
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        width: var(--land-w, 100vw);
+        height: var(--land-h, 100dvh);
       }
       #root {
         display: flex;
@@ -82,6 +85,15 @@
           if (portrait && installed) w = Math.max(w, window.screen.width);
           document.documentElement.style.setProperty('--app-h', h + 'px');
           document.documentElement.style.setProperty('--app-w', w + 'px');
+          // Sideways phone: iPhone can report a stale, shorter viewport after
+          // turning, which left a blank band at the bottom. Use the screen size.
+          var lw = window.innerWidth, lh = window.innerHeight;
+          if (!portrait && installed) {
+            lw = Math.max(lw, window.screen.width, window.screen.height);
+            lh = Math.max(lh, Math.min(window.screen.width, window.screen.height));
+          }
+          document.documentElement.style.setProperty('--land-w', lw + 'px');
+          document.documentElement.style.setProperty('--land-h', lh + 'px');
         };
         fit();
         setTimeout(fit, 500);
@@ -140,6 +152,6 @@
       });
     }
   </script>
-<script src="/_expo/static/js/web/index-2a08bb88c2460a30c9d0a9fe71bf3f2a.js" defer></script>
+<script src="/_expo/static/js/web/index-0eb639b97d8db08804f719cf1f389fe1.js" defer></script>
 </body>
 </html>
