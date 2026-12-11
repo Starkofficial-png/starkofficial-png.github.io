@@ -117,7 +117,29 @@
         } catch (err) {}
       })();
     </script>
-  <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>
+  <script>
+    // Offline support plus updates: look for a new version whenever the app is
+    // opened or comes back to the front, and reload once a new one takes over.
+    if ('serviceWorker' in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) { hadController = true; return; }
+        if (reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          var check = function () { reg.update().catch(function () {}); };
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') check();
+          });
+          window.addEventListener('pageshow', check);
+        }).catch(function () {});
+      });
+    }
+  </script>
 <script src="/_expo/static/js/web/index-2a08bb88c2460a30c9d0a9fe71bf3f2a.js" defer></script>
 </body>
 </html>
